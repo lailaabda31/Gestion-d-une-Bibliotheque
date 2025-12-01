@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion d'une Bibliothèque</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <link  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+      <style>
+        .card {
+    margin-bottom: 20px;
+}
+
+.selected-books {
+    max-height: 400px;
+    overflow-y: auto;
+}
+     </style>
+  </head>
+  <body>
+   
+  
+   
+
+
+    <div class="container mt-4">
+        <h1 class="text-center text-primary">Gestion d'une Bibliothèque</h1>
+
+        <div class="row">
+            <!-- Liste des livres -->
+            <div class="col-md-7">
+                <h3>Liste des Livres</h3>
+                <div class="row" id="book-list">
+                    <!-- Les livres seront insérés ici -->
+                </div>
+
+            </div>
+
+            <!-- Livres sélectionnés -->
+            <div class="col-md-5">
+                <h3>Livres Sélectionnés</h3>
+                <div class="selected-books p-3 bg-light rounded">
+                    <div id="selected-books-list" class="row g-3">
+                        <!-- Livres sélectionnés -->
+                    </div>
+                </div>
+             
+            </div>
+        </div>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+        const books = [
+      {
+        id: 1,
+        title: "L'Étranger",
+        description: "Un roman de Camus",
+        image: "images/1.jpg",
+        prix: "150 DH",
+        likes: 120,
+        comments: [2]
+      },
+      {
+        id: 2,
+        title: "1984",
+        description: "Un roman de Orwell",
+        image: "images/2.jpg",
+        prix: "180 DH",
+        likes: 300,
+        comments: [2]
+      },
+      {
+        id: 3,
+        title: "Le Petit Prince",
+        description: "Un roman de Saint-Exupéry",
+        image: "images/3.jpg",
+        prix: "120 DH",
+        likes: 450,
+        comments: [2]
+      },
+      {
+        id: 4,
+        title: "Moby Dick",
+        description: "Un roman de Melville",
+        image: "images/4.jpg",
+        prix: "200 DH",
+        likes: 180,
+        comments: [2]
+      },
+      {
+        id: 5,
+        title: "Moby Dick",
+        description: "Un roman de Melville",
+        image: "images/5.jpg",
+        prix: "300 DH",
+        likes: 18,
+        comments: [2]
+      },
+      {
+        id: 6,
+        title: "Moby Dick",
+        description: "Un roman de Melville",
+        image: "images/6.jpg",
+        prix: "350 DH",
+        likes: 550,
+        comments: [2]
+      },
+     ];
+
+     
+
+        let Livres_favoris = JSON.parse(localStorage.getItem("LivresFavoris")) || [];
+
+        // Afficher la liste des livres
+        function afficherLivres() {
+            const bookList = document.getElementById("book-list");
+            bookList.innerHTML = books
+                .map(
+                    (book) => `
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="${book.image}" class="card-img-top" alt="${book.title}">
+                        <div class="card-body">
+                            <h5 class="card-title">${book.title}</h5>
+                            <p class="card-text">${book.description}</p>
+                            <labl class="fw-bold">Prix:</labl><span>${book.prix}</span><br>
+                            <i class="fa-solid fa-thumbs-up text-warning">${book.likes}</i>
+                            <i class="fa-solid fa-comment text-info">${book.comments}</i><br>
+                            <button class="btn btn-primary" onclick="ajouterLivre(${book.id})">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            `
+                )
+                .join("");
+        }
+
+        // Ajouter un livre sélectionné
+        function ajouterLivre(id) {
+            const livre = books.find((book) => book.id === id);
+            if (!Livres_favoris.find((fav) => fav.id === id)) {
+                Livres_favoris.push(livre);
+                localStorage.setItem("LivresFavoris", JSON.stringify(Livres_favoris));
+                afficherLivresSelectionnes();
+            }
+        }
+
+        // Afficher les livres sélectionnés
+        function afficherLivresSelectionnes() {
+            const selectedBooksList = document.getElementById("selected-books-list");
+            selectedBooksList.innerHTML = Livres_favoris
+                .map(
+              
+            (book) => `
+                <div class="col-12 " style="max-width: 540px;">
+                    <div class="row g-5">
+                      <div class="col-md-5">
+                          <img src="${book.image}" class="img-fluid rounded-start" alt="...">
+                      </div>
+                      <div class="col-md-7">
+                        <div class="card-body">
+                          <span>${book.title}</span>
+                          <p class="card-text">${book.description}</p>
+                          <labl class="fw-bold">Prix:</labl><span>${book.prix}</span><br>
+                          <i class="fa-solid fa-thumbs-up text-warning">${book.likes}</i>
+                          <i class="fa-solid fa-comment text-primary">${book.comments}</i><br><br>
+                    </div> <button class="btn btn-danger btn-sm" onclick="supprimerLivre(${book.id})">Supprimer</button>
+
+                          <!-- Button trigger modal -->
+                  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                  Détails
+                  </button>
+
+                  <!-- Modal -->
+                  <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                          <div class="card mb-3" style="max-width: 540px;">
+                            <div class="row g-0">
+                              <div class="col-md-4">
+                                <img src="${book.image}" class="img-fluid rounded-start" alt="...">
+                              </div>
+                              <div class="col-md-8">
+                                <div class="card-body">
+                                  <h5 class="card-title">${book.title}</h5>
+                                  <p class="card-text">${book.description}</p>
+                                   
+                                 
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">fermer</button>
+                        
+                        </div>
+                      </div>
+                    
+                                        
+                                        
+                    </div>
+                  </div>
+            `
+                )
+                .join("");
+        }
+
+        // Supprimer un livre sélectionné
+        function supprimerLivre(id) {
+            Livres_favoris = Livres_favoris.filter((book) => book.id !== id);
+            localStorage.setItem("LivresFavoris", JSON.stringify(Livres_favoris));
+            afficherLivresSelectionnes();
+        }
+        function DétailsLivre(){
+
+        }
+        
+
+
+        // Initialiser l'affichage
+
+        afficherLivres();
+        afficherLivresSelectionnes();
+
+</script>
+</body>
+</html>
